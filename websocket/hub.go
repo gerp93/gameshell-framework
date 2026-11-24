@@ -1,6 +1,8 @@
 package websocket
 
 import (
+	"html"
+
 	"github.com/google/uuid"
 	"github.com/grantfbarnes/card-judge/database"
 	"github.com/grantfbarnes/card-judge/gameshell"
@@ -58,7 +60,7 @@ func (h *Hub) run() {
 
 func (h *Hub) registerClient(client *Client) {
 	if !h.userInLobby(client.user.Id) {
-		h.broadcastMessage([]byte("<blue>Player Joined</>: <green>" + client.user.Name + "</>"))
+		h.broadcastMessage([]byte("<blue>Player Joined</>: <green>" + html.EscapeString(client.user.Name) + "</>"))
 		h.broadcastMessage([]byte("refresh"))
 	}
 	h.clients[client] = true
@@ -71,7 +73,7 @@ func (h *Hub) unregisterClient(client *Client) {
 	}
 	if !h.userInLobby(client.user.Id) {
 		_ = database.SetPlayerInactive(h.lobbyId, client.user.Id)
-		h.broadcastMessage([]byte("<red>Player Left</>: <green>" + client.user.Name + "</>"))
+		h.broadcastMessage([]byte("<red>Player Left</>: <green>" + html.EscapeString(client.user.Name) + "</>"))
 		h.broadcastMessage([]byte("refresh"))
 	}
 }
