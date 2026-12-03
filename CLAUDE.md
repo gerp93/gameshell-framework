@@ -1,7 +1,7 @@
 # CLAUDE.md — gameshell-framework
 
 Guidance for working in this repository. This module is the reusable platform
-extracted from [card-judge](https://github.com/gerp93/card-judge); the two
+extracted from [card-judge](https://github.com/kvgenius/card-judge); the two
 repos share one style so they read as a single author's codebase. **This file
 is a style guide first, a contract second.** Match the surrounding code; do
 not introduce new styles, formatters, or abstractions.

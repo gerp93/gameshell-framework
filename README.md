@@ -7,7 +7,7 @@ provides the bones every game needs — user accounts, authentication, game
 lobbies, player presence, and websocket realtime — so each game repo only has
 to implement its own rules, tables, and UI.
 
-Extracted from [card-judge](https://github.com/gerp93/card-judge), which is the
+Extracted from [card-judge](https://github.com/kvgenius/card-judge), which is the
 first game built on it.
 
 ## What the framework owns
